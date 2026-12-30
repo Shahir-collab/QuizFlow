@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qf-bg: #f4f7fb;
+  --qf-card: #ffffff;
+  --qf-elevated: #eef2f9;
+  --qf-border: #dce3f0;
+  --qf-text: #0f172a;
+  --qf-muted: #64748b;
+}
+
+html.dark {
+  --qf-bg: #0B1020;
+  --qf-card: #151D32;
+  --qf-elevated: #1C2642;
+  --qf-border: rgba(148, 163, 184, 0.14);
+  --qf-text: #E2E8F0;
+  --qf-muted: #94A3B8;
+}
+
+body {
+  background-color: var(--qf-bg);
+  color: var(--qf-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* Subtle cosmic grid inspired by Quizzy & EduPortal */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hexagonal badge silhouette inspired by YOURE badges UI */
+.hex-badge {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
